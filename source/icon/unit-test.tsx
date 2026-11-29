@@ -54,3 +54,7 @@ test("has the icons applications need: accounts, notifications, editing and copy
 test("has the icons the interface's pickers need: fewer and more", () => {
   for (const name of ["minus", "plus", "calendar", "menu"]) expect(ICON_PATHS).toHaveProperty(name);
 });
+
+test("has the icons a password field needs: an eye to show it, a crossed eye to hide it", () => {
+  for (const name of ["eye", "eye-off"]) expect(ICON_PATHS).toHaveProperty(name);
+});

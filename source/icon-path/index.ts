@@ -83,6 +83,11 @@ export const ICON_PATHS = {
   /** Two people: accounts, members. */
   users:
     "M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z M2.5 20a6.5 6.5 0 0 1 13 0 M16 4.8a3.5 3.5 0 0 1 0 6.4 M18.5 14.5a6.5 6.5 0 0 1 3 5.5",
+  /** An open eye: show what is hidden (a password). */
+  eye: "M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  /** A crossed-out eye: hide it again. */
+  "eye-off":
+    "M2.5 12s3.5-6.5 9.5-6.5c1.6 0 3 .4 4.2 1.1 M21.5 12s-3.5 6.5-9.5 6.5c-1.6 0-3-.4-4.2-1.1 M9.9 14.1a3 3 0 0 1 4.2-4.2 M4 20 20 4",
   /** A padlock: privacy, locked. */
   lock: "M5.5 11h13v9.5h-13Z M8 11V8a4 4 0 0 1 8 0v3",
   /** A triangle with an exclamation mark: a warning. */
