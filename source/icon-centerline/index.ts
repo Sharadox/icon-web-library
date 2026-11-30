@@ -14,6 +14,14 @@ export const ICON_CENTERLINES = {
   "chevron-first": "M23.5 7l-9 9 9 9 M7.5 7v18",
   /** A chevron to the end against a bar: the last page. */
   "chevron-last": "M8.5 7l9 9-9 9 M24.5 7v18",
+  /** Two chevrons to the left: back a long way, or collapse to the start. */
+  "chevron-double-left": "M16 7l-9 9 9 9 M25 7l-9 9 9 9",
+  /** Two chevrons to the right: forward a long way, or expand to the end. */
+  "chevron-double-right": "M7 7l9 9-9 9 M16 7l9 9-9 9",
+  /** Two chevrons up: to the top, or collapse upwards. */
+  "chevron-double-up": "M7 16l9-9 9 9 M7 25l9-9 9 9",
+  /** Two chevrons down: to the bottom, or expand downwards. */
+  "chevron-double-down": "M7 7l9 9 9-9 M7 16l9 9 9-9",
   close: "M8 8l16 16M24 8 8 24",
   /** A tick: done, included. */
   check: "M6 16.5l6.5 6.5L26 9.5",

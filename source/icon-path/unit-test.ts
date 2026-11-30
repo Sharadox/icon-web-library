@@ -39,3 +39,36 @@ test("chevron-first is a chevron to the start against a bar, and chevron-last it
     expect(bar!.bounds.width).toBeCloseTo(4, 1);
   }
 });
+
+test("the double chevrons are two parallel chevrons, apart, each pointing its way and mirroring its opposite", () => {
+  const box = (outline: string) => new paper.CompoundPath(outline).bounds;
+  for (const corner of ["square", "rounded", "circle"] as const) {
+    const left = new paper.CompoundPath(ICON_PATHS["chevron-double-left"][corner]);
+    const right = new paper.CompoundPath(ICON_PATHS["chevron-double-right"][corner]);
+    const up = new paper.CompoundPath(ICON_PATHS["chevron-double-up"][corner]);
+    const down = new paper.CompoundPath(ICON_PATHS["chevron-double-down"][corner]);
+    for (const icon of [left, right, up, down]) {
+      // Two separate chevrons of the same shape as a single one, not touching.
+      expect(icon.children).toHaveLength(2);
+      const [one, other] = icon.children as paper.Path[];
+      expect(Math.abs(one!.area)).toBeCloseTo(
+        Math.abs(new paper.CompoundPath(ICON_PATHS["chevron-left"][corner]).area),
+        1,
+      );
+      expect(Math.abs(one!.area)).toBeCloseTo(Math.abs(other!.area), 1);
+      expect(one!.intersects(other!)).toBe(false);
+    }
+    // Each pointing its way: the tips are on the side it points to.
+    const single = (name: "chevron-left" | "chevron-right" | "chevron-up" | "chevron-down") =>
+      box(ICON_PATHS[name][corner]);
+    expect(box(ICON_PATHS["chevron-double-left"][corner]).left).toBeLessThan(single("chevron-left").left);
+    expect(box(ICON_PATHS["chevron-double-right"][corner]).right).toBeGreaterThan(single("chevron-right").right);
+    expect(box(ICON_PATHS["chevron-double-up"][corner]).top).toBeLessThan(single("chevron-up").top);
+    expect(box(ICON_PATHS["chevron-double-down"][corner]).bottom).toBeGreaterThan(single("chevron-down").bottom);
+    // Mirror images of each other, and the vertical pair the horizontal one turned a quarter.
+    expect(left.bounds.left).toBeCloseTo(32 - right.bounds.right, 1);
+    expect(up.bounds.top).toBeCloseTo(32 - down.bounds.bottom, 1);
+    expect(left.bounds.left).toBeCloseTo(up.bounds.top, 1);
+    expect(Math.abs(left.area)).toBeCloseTo(Math.abs(down.area), 1);
+  }
+});

@@ -21,7 +21,7 @@ import { Icon } from "@sharadox/icon-web-library/icon";
 
 The icons:
 
-- chevrons (left, right, up, down, first, last: `chevron-first` and `chevron-last` point to the start and the end against a bar, for the first and last page)
+- chevrons (left, right, up, down, first, last: `chevron-first` and `chevron-last` point to the start and the end against a bar, for the first and last page; `chevron-double-left`, `chevron-double-right`, `chevron-double-up` and `chevron-double-down` are two parallel chevrons, like « and », for a long way back or forward, or collapsing and expanding a panel)
 - spinner (eight bars round the middle like a clock's hours, all alike and still, drawn in parts so a component animates each bar)
 - close, check, expand, zoom-in
 - call, sms, whatsapp, email, directions
@@ -84,7 +84,7 @@ An icon drawn in parts (the spinner) draws each corner version as a `<g>` (carry
 }
 ```
 
-The chevrons, arrows and chevron-first/chevron-last point to a physical side; an interface that follows the reading direction mirrors them itself in right-to-left pages (for example `transform: scaleX(-1)` under `:dir(rtl)`).
+The chevrons, arrows, chevron-first/chevron-last and the double chevrons point to a physical side; an interface that follows the reading direction mirrors them itself in right-to-left pages (for example `transform: scaleX(-1)` under `:dir(rtl)`).
 
 ## Drawing an icon
 

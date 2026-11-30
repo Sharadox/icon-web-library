@@ -117,8 +117,17 @@ test("an old `strokeWidth` is still accepted and ignored, so pieces passing it k
   expect(container.querySelector("svg")!.hasAttribute("stroke-width")).toBe(false);
 });
 
-test("has the icons pagination and loading need: first, last and a spinner", () => {
-  for (const name of ["chevron-first", "chevron-last", "spinner"]) expect(ICON_PATHS).toHaveProperty(name);
+test("has the icons pagination and loading need: first, last, double chevrons and a spinner", () => {
+  for (const name of [
+    "chevron-first",
+    "chevron-last",
+    "chevron-double-left",
+    "chevron-double-right",
+    "chevron-double-up",
+    "chevron-double-down",
+    "spinner",
+  ])
+    expect(ICON_PATHS).toHaveProperty(name);
 });
 
 test("an icon drawn in parts draws each part as its own path, numbered in order, in each corner style", () => {
