@@ -2,6 +2,7 @@
 import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { Icon } from "@sharadox/icon-web-library/icon";
+import { ICON_PART_PATHS } from "@sharadox/icon-web-library/icon-part-path";
 import { ICON_PATHS } from "@sharadox/icon-web-library/icon-path";
 
 test("fills the named icon in the current color on the 32 grid, hidden from assistive technology", () => {
@@ -114,4 +115,41 @@ test("has the icons application pieces need: search, uploads, images, menus, sor
 test("an old `strokeWidth` is still accepted and ignored, so pieces passing it keep working until they drop it", () => {
   const { container } = render(<Icon name="check" strokeWidth={2.5} />);
   expect(container.querySelector("svg")!.hasAttribute("stroke-width")).toBe(false);
+});
+
+test("has the icons pagination and loading need: first, last and a spinner", () => {
+  for (const name of ["chevron-first", "chevron-last", "spinner"]) expect(ICON_PATHS).toHaveProperty(name);
+});
+
+test("an icon drawn in parts draws each part as its own path, numbered in order, in each corner style", () => {
+  const { container } = render(<Icon name="spinner" />);
+  const groups = [...container.querySelectorAll("svg > g")];
+  expect(groups.map((group) => group.getAttribute("style"))).toEqual([
+    "display: var(--icon-corner-square, none);",
+    "display: var(--icon-corner-rounded, inline);",
+    "display: var(--icon-corner-circle, none);",
+  ]);
+  const bars = [...groups[1]!.querySelectorAll("path")];
+  expect(bars.map((bar) => bar.getAttribute("d"))).toEqual(ICON_PART_PATHS.spinner.rounded);
+  expect(bars.map((bar) => bar.style.getPropertyValue("--icon-part"))).toEqual([
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+  ]);
+  expect(bars.every((bar) => bar.style.getPropertyValue("--icon-parts") === "8")).toBe(true);
+});
+
+test("an icon drawn in parts with a corner draws only that style's parts", () => {
+  const { container } = render(<Icon name="spinner" corner="square" />);
+  const group = container.querySelector("svg > g")!;
+  expect(group.hasAttribute("style")).toBe(false);
+  expect([...group.querySelectorAll("path")].map((bar) => bar.getAttribute("d"))).toEqual(
+    ICON_PART_PATHS.spinner.square,
+  );
+  expect(container.querySelectorAll("path")).toHaveLength(8);
 });

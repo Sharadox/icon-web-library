@@ -25,3 +25,17 @@ test("every icon sits in the 32 box with at least 1 unit to spare, near its midd
       });
     }
 });
+
+test("chevron-first is a chevron to the start against a bar, and chevron-last its mirror image", () => {
+  for (const corner of ["square", "rounded", "circle"] as const) {
+    const first = new paper.CompoundPath(ICON_PATHS["chevron-first"][corner]);
+    const last = new paper.CompoundPath(ICON_PATHS["chevron-last"][corner]);
+    expect(first.children).toHaveLength(2);
+    expect(Math.abs(first.area)).toBeCloseTo(Math.abs(last.area), 1);
+    expect(first.bounds.left).toBeCloseTo(32 - last.bounds.right, 1);
+    expect(first.bounds.right).toBeCloseTo(32 - last.bounds.left, 1);
+    // The bar is the part nearest the edge it points to.
+    const [bar] = [...(first.children as paper.Path[])].sort((one, other) => one.bounds.left - other.bounds.left);
+    expect(bar!.bounds.width).toBeCloseTo(4, 1);
+  }
+});

@@ -53,7 +53,7 @@
     "test:unit": "vitest run --coverage",
     "test:benchmark": "vitest bench --run --passWithNoTests",
     "documentation": "typedoc",
-    "icon-paths": "node --conditions=sharadox-source source/icon-outline/entry/index.ts && prettier --write source/icon-path/index.ts",
+    "icon-paths": "node --conditions=sharadox-source source/icon-outline/entry/index.ts && prettier --write source/icon-path/index.ts source/icon-part-path/index.ts",
     "verify": "turbo run format:check lint type-check test:unit test:benchmark build",
     "prepare": "turborepo-configuration library && (husky || true)"
   },
