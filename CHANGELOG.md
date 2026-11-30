@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/icon-web-library`, newest first.
 
+## 0.9.0
+
+Icons for application pieces, drawn on the 32 grid in the three corner styles: search, upload, image, more-horizontal, more-vertical, arrow-up, arrow-down, arrow-left, arrow-right, sort, home, information, success, error, filter, refresh, rotate, crop, external, link, grip, play, pause, chart-bar, chart-pie, chart-line, qr-code, code and tag.
+
 ## 0.8.0
 
 Every line icon redrawn on a 32 grid with lines 4 units thick, in three corner styles: square, rounded (radius 1, the default) and circle (radius 2).

@@ -76,6 +76,41 @@ test("has the icons a password field needs: an eye to show it, a crossed eye to 
   for (const name of ["eye", "eye-off"]) expect(ICON_PATHS).toHaveProperty(name);
 });
 
+test("has the icons application pieces need: search, uploads, images, menus, sorting, states, charts and media", () => {
+  for (const name of [
+    "search",
+    "upload",
+    "image",
+    "more-horizontal",
+    "more-vertical",
+    "arrow-up",
+    "arrow-down",
+    "arrow-left",
+    "arrow-right",
+    "sort",
+    "home",
+    "information",
+    "success",
+    "error",
+    "filter",
+    "refresh",
+    "rotate",
+    "crop",
+    "external",
+    "link",
+    "grip",
+    "play",
+    "pause",
+    "chart-bar",
+    "chart-pie",
+    "chart-line",
+    "qr-code",
+    "code",
+    "tag",
+  ])
+    expect(ICON_PATHS).toHaveProperty(name);
+});
+
 test("an old `strokeWidth` is still accepted and ignored, so pieces passing it keep working until they drop it", () => {
   const { container } = render(<Icon name="check" strokeWidth={2.5} />);
   expect(container.querySelector("svg")!.hasAttribute("stroke-width")).toBe(false);
