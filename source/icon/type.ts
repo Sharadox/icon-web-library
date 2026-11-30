@@ -19,4 +19,9 @@ export interface IconProperties {
    */
   corner?: IconCorner;
   className?: string;
+  /**
+   * @deprecated The icons are filled outlines now, with no stroke to weigh: it is accepted and ignored, so pieces
+   * still passing it keep working until they drop it.
+   */
+  strokeWidth?: number;
 }

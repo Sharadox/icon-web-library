@@ -75,3 +75,8 @@ test("has the icons the interface's pickers need: fewer and more", () => {
 test("has the icons a password field needs: an eye to show it, a crossed eye to hide it", () => {
   for (const name of ["eye", "eye-off"]) expect(ICON_PATHS).toHaveProperty(name);
 });
+
+test("an old `strokeWidth` is still accepted and ignored, so pieces passing it keep working until they drop it", () => {
+  const { container } = render(<Icon name="check" strokeWidth={2.5} />);
+  expect(container.querySelector("svg")!.hasAttribute("stroke-width")).toBe(false);
+});
