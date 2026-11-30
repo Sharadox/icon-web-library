@@ -1,6 +1,6 @@
 import paper from "paper";
 import { PaperOffset } from "paperjs-offset";
-import type { IconDrawing } from "@sharadox/icon-web-library/icon-centerline/type";
+import type { IconDrawing, IconPartDrawing } from "@sharadox/icon-web-library/icon-centerline/type";
 import type { IconCorner } from "@sharadox/icon-web-library/icon/type";
 
 /** The corner styles, in the order `Icon` draws them. */
@@ -86,17 +86,8 @@ function outlineParts(line: string, solid: string, corner: IconCorner) {
   return corner === "rounded" ? PaperOffset.offset(joined, 1, { join: "round", insert: false }) : joined;
 }
 
-/**
- * Outlines a drawing in one corner style: its lines become filled shapes 4 units thick, joined into one path to fill
- * in the current color. Square has sharp corners and ends (mitered, square ends); rounded rounds them by 1; circle
- * by 2 (round joins and ends). Inner corners stay sharp, as with any stroke. Cut lines clear 2 units either side of
- * themselves before they are drawn.
- *
- * @example
- * outlineIcon("M8 16h16", "square"); // "M6,14h20v4h-20z"
- */
-export function outlineIcon(drawing: IconDrawing, corner: IconCorner) {
-  ensureProject();
+/** One drawing (not in parts) outlined in one corner style, as a shape. */
+function outlinePart(drawing: IconPartDrawing, corner: IconCorner) {
   const { line = "", solid = "", cut = "" } = typeof drawing === "string" ? { line: drawing } : drawing;
   let shape: paper.PathItem = outlineParts(line, solid, corner);
   if (cut) {
@@ -104,7 +95,39 @@ export function outlineIcon(drawing: IconDrawing, corner: IconCorner) {
       shape = shape.subtract(strokeLine(path, HALF + CUT_SPACE, corner === "circle"), { insert: false });
     shape = shape.unite(outlineParts(cut, "", corner), { insert: false });
   }
-  return pathDataOf(shape);
+  return shape;
+}
+
+/** The parts of a drawing, in order: its `parts`, or the drawing itself as the only one. */
+function partsOf(drawing: IconDrawing): readonly IconPartDrawing[] {
+  return typeof drawing === "object" && "parts" in drawing ? drawing.parts : [drawing];
+}
+
+/**
+ * Outlines a drawing in one corner style: its lines become filled shapes 4 units thick, joined into one path to fill
+ * in the current color. Square has sharp corners and ends (mitered, square ends); rounded rounds them by 1; circle
+ * by 2 (round joins and ends). Inner corners stay sharp, as with any stroke. Cut lines clear 2 units either side of
+ * themselves before they are drawn. A drawing in `parts` is every part outlined, then joined.
+ *
+ * @example
+ * outlineIcon("M8 16h16", "square"); // "M6,14h20v4h-20z"
+ */
+export function outlineIcon(drawing: IconDrawing, corner: IconCorner) {
+  ensureProject();
+  const shapes = partsOf(drawing).map((part) => outlinePart(part, corner));
+  return pathDataOf(shapes.reduce((shape, part) => shape.unite(part, { insert: false })));
+}
+
+/**
+ * Outlines each part of a drawing on its own in one corner style, in the drawing's order: the path data of every
+ * part (one item for a drawing not in parts).
+ *
+ * @example
+ * outlineIconParts({ parts: ["M8 16h0", "M24 16h0"] }, "square"); // ["M6,14h4v4h-4z", "M22,14h4v4h-4z"]
+ */
+export function outlineIconParts(drawing: IconDrawing, corner: IconCorner) {
+  ensureProject();
+  return partsOf(drawing).map((part) => pathDataOf(outlinePart(part, corner)));
 }
 
 /**
@@ -120,4 +143,22 @@ export function outlineIcons<Name extends string>(drawings: Record<Name, IconDra
       Object.fromEntries(ICON_CORNERS.map((corner) => [corner, outlineIcon(drawing, corner)])),
     ]),
   ) as Record<Name, Record<IconCorner, string>>;
+}
+
+/**
+ * Outlines the parts of every drawing made in `parts`, in the three corner styles and in order (the others are left
+ * out): the data `ICON_PART_PATHS` is generated from.
+ *
+ * @example
+ * outlineIconsParts({ dots: { parts: ["M8 16h0", "M24 16h0"] } }); // { dots: { square: ["M6,14…", "M22,14…"], … } }
+ */
+export function outlineIconsParts(drawings: Record<string, IconDrawing>) {
+  return Object.fromEntries(
+    Object.entries(drawings)
+      .filter(([, drawing]) => typeof drawing === "object" && "parts" in drawing)
+      .map(([name, drawing]) => [
+        name,
+        Object.fromEntries(ICON_CORNERS.map((corner) => [corner, outlineIconParts(drawing, corner)])),
+      ]),
+  ) as Record<string, Record<IconCorner, string[]>>;
 }

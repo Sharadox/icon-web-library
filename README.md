@@ -12,6 +12,7 @@ import { Icon } from "@sharadox/icon-web-library/icon";
 
 - **`icon`:** `Icon({ name, label?, corner?, className? })`. The icon is one em square and takes the text's color, so it sizes and colors with the words around it. It is decorative (hidden from assistive technology) unless it has a `label`. Types: `IconName`, `IconCorner` (`"square" | "rounded" | "circle"`), `IconProperties` (from `icon/type`).
 - **`icon-path`:** `ICON_PATHS`, every icon's filled outline in each corner style: `ICON_PATHS.check.rounded` is path data on the 32 grid. Generated; never edit it by hand.
+- **`icon-part-path`:** `ICON_PART_PATHS`, the parts of every icon drawn in parts, each its own outline, in order, in each corner style: `ICON_PART_PATHS.spinner.rounded` is an array of eight path data strings, the spinner's bars clockwise from twelve o'clock (index 0 at twelve, 2 at three, 4 at six, 6 at nine). Joined, they are the icon's `ICON_PATHS` outline. Generated; never edit it by hand.
 - **`icon-centerline`:** `ICON_CENTERLINES`, how every icon is drawn (the source `ICON_PATHS` is generated from), and the `IconDrawing` type (from `icon-centerline/type`).
 - **`brand-icon`:** `BrandIcon({ name, label?, className? })`, a brand's mark (social networks, Google reviews) filled in the current color, one em square. A link with only a mark needs a `label`.
 - **`brand-icon-path`:** `BRAND_ICON_PATHS`: facebook, instagram, tiktok, youtube, x, threads, pinterest, linkedin, google. From Simple Icons (CC0 1.0), except LinkedIn, drawn here.
@@ -20,7 +21,8 @@ import { Icon } from "@sharadox/icon-web-library/icon";
 
 The icons:
 
-- chevrons (left, right, up, down)
+- chevrons (left, right, up, down, first, last: `chevron-first` and `chevron-last` point to the start and the end against a bar, for the first and last page)
+- spinner (eight bars round the middle like a clock's hours, all alike and still, drawn in parts so a component animates each bar)
 - close, check, expand, zoom-in
 - call, sms, whatsapp, email, directions
 - sun, cookie
@@ -63,6 +65,27 @@ Inner corners stay sharp in all three, as with any stroke. `Icon` draws the thre
 
 Custom properties are inherited, so a style set on any ancestor reaches every icon inside it, and an inner element can set another. `corner` forces one version (`<Icon name="check" corner="circle" />` draws only that outline, whatever the properties say); use it where the style is known and the page should carry one path instead of three.
 
+## Icons in parts
+
+An icon drawn in parts (the spinner) draws each corner version as a `<g>` (carrying the `display` custom property) holding one `<path>` per part, in order, each with the custom properties `--icon-part` (its place, from 0) and `--icon-parts` (how many). Nothing moves in the icon itself; a stylesheet animates the parts, for example fading the spinner's bars in turn, clockwise:
+
+```css
+.spinner path {
+  animation: fade 1s linear infinite;
+  animation-delay: calc((var(--icon-part) / var(--icon-parts) - 1) * 1s);
+}
+@keyframes fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+```
+
+The chevrons, arrows and chevron-first/chevron-last point to a physical side; an interface that follows the reading direction mirrors them itself in right-to-left pages (for example `transform: scaleX(-1)` under `:dir(rtl)`).
+
 ## Drawing an icon
 
 An icon is drawn in `source/icon-centerline` as SVG path data along the middle of its lines, on the 32 grid:
@@ -70,10 +93,11 @@ An icon is drawn in `source/icon-centerline` as SVG path data along the middle o
 - lines are 4 units thick once outlined: keep centerlines at least 8 apart (4 of space between lines) and about 4 to 6 from the edge, so the drawing sits 2 to 4 units from it, centered;
 - a subpath of no length (`M16 23h0`) is a 4 by 4 dot;
 - `{ line, solid }`: `solid` is closed path data filled in, its edge 2 units outside the path, like a line's (the pointer, the call handset, the pupil of the eyes);
+- `{ parts: [drawing, …] }`: an ordered list of drawings, each outlined on its own (`ICON_PART_PATHS`) and joined into the icon (`ICON_PATHS`), so a component can address each part (the spinner's bars);
 - `{ line, cut }`: a `cut` line is drawn over the rest with 2 units of space either side (the slash of eye-off);
 - a line ending on another line ends 2 units short of it (its square end reaches the rest), and corners sharper than 60 degrees are cut flat in the square and rounded styles.
 
-Then `pnpm icon-paths` writes `source/icon-path/index.ts`. The generator (`source/icon-outline`, a development tool left out of the package) outlines each drawing with Paper.js and paperjs-offset: square strokes 2 each side, mitered with square ends; rounded strokes 1 each side, mitered, then grows the whole by 1 with round corners (rounding every outer corner by 1); circle strokes 2 each side with round joins and ends. A test fails while the committed outlines and the drawings disagree, and another while an icon leaves the box or its middle.
+Then `pnpm icon-paths` writes `source/icon-path/index.ts` and `source/icon-part-path/index.ts`. The generator (`source/icon-outline`, a development tool left out of the package) outlines each drawing with Paper.js and paperjs-offset: square strokes 2 each side, mitered with square ends; rounded strokes 1 each side, mitered, then grows the whole by 1 with round corners (rounding every outer corner by 1); circle strokes 2 each side with round joins and ends. A test fails while the committed outlines and the drawings disagree, and another while an icon leaves the box or its middle.
 
 ## Develop
 

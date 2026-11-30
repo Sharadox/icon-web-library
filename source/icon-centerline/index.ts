@@ -10,6 +10,10 @@ export const ICON_CENTERLINES = {
   "chevron-right": "M11.5 7l9 9-9 9",
   "chevron-up": "M7 20.5l9-9 9 9",
   "chevron-down": "M7 11.5l9 9 9-9",
+  /** A chevron to the start against a bar: the first page. */
+  "chevron-first": "M23.5 7l-9 9 9 9 M7.5 7v18",
+  /** A chevron to the end against a bar: the last page. */
+  "chevron-last": "M8.5 7l9 9-9 9 M24.5 7v18",
   close: "M8 8l16 16M24 8 8 24",
   /** A tick: done, included. */
   check: "M6 16.5l6.5 6.5L26 9.5",
@@ -170,6 +174,22 @@ export const ICON_CENTERLINES = {
   "qr-code": "M5 5h7v7H5Z M20 5h7v7h-7Z M5 20h7v7H5Z M20 20h0 M27 27h0 M20 27h0 M27 20h0",
   /** Two angle brackets: code. */
   code: "M12 8l-8 8 8 8 M20 8l8 8-8 8",
+  /**
+   * Eight bars round the middle like a clock's hours: loading. Still, every bar alike; drawn in parts, clockwise from
+   * twelve o'clock, so a component can fade each in turn (`ICON_PART_PATHS.spinner`).
+   */
+  spinner: {
+    parts: [
+      "M16 6.5V4",
+      "M22.72 9.28l1.77-1.77",
+      "M25.5 16H28",
+      "M22.72 22.72l1.77 1.77",
+      "M16 25.5V28",
+      "M9.28 22.72l-1.77 1.77",
+      "M6.5 16H4",
+      "M9.28 9.28 7.51 7.51",
+    ],
+  },
   /** A price tag. */
   tag: "M5 5h11l11.5 11.5-11 11L5 16Z M11 11h0",
 } as const satisfies Record<string, IconDrawing>;

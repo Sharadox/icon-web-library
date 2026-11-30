@@ -1,7 +1,12 @@
 // @vitest-environment node
 import paper from "paper";
 import { expect, test } from "vitest";
-import { outlineIcon, outlineIcons } from "@sharadox/icon-web-library/icon-outline";
+import {
+  outlineIcon,
+  outlineIconParts,
+  outlineIcons,
+  outlineIconsParts,
+} from "@sharadox/icon-web-library/icon-outline";
 
 test("sets Paper.js up on its own and gives the path data of a line's outline", () => {
   expect(paper.project).toBeNull();
@@ -90,4 +95,24 @@ test("outlines every icon in the three corner styles", () => {
   expect(Object.keys(outlines)).toEqual(["dot", "bar"]);
   expect(Object.keys(outlines.bar)).toEqual(["square", "rounded", "circle"]);
   expect(outlines.bar.square).toBe(outlineIcon("M8 16h16", "square"));
+});
+
+test("an icon drawn in parts is every part joined, and each part's outline is kept apart in order", () => {
+  const drawing = { parts: ["M8 8h0", { line: "M24 24h0" }] };
+  expect(measure(outlineIcon(drawing, "square")).area).toBeCloseTo(32, 1);
+  const parts = outlineIconParts(drawing, "circle");
+  expect(parts).toHaveLength(2);
+  expect(measure(parts[0]!).bounds).toEqual([6, 6, 10, 10]);
+  expect(measure(parts[1]!).bounds).toEqual([22, 22, 26, 26]);
+});
+
+test("a drawing without parts is one part", () => {
+  expect(outlineIconParts("M8 16h16", "square")).toEqual([outlineIcon("M8 16h16", "square")]);
+});
+
+test("outlines the parts of every icon drawn in parts, in the three corner styles, and leaves the others out", () => {
+  const parts = outlineIconsParts({ dot: "M16 16h0", dots: { parts: ["M8 16h0", "M24 16h0"] } });
+  expect(Object.keys(parts)).toEqual(["dots"]);
+  expect(Object.keys(parts.dots!)).toEqual(["square", "rounded", "circle"]);
+  expect(parts.dots!.rounded).toEqual(outlineIconParts({ parts: ["M8 16h0", "M24 16h0"] }, "rounded"));
 });
