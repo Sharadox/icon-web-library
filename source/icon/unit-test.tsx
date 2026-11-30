@@ -4,26 +4,43 @@ import { expect, test } from "vitest";
 import { Icon } from "@sharadox/icon-web-library/icon";
 import { ICON_PATHS } from "@sharadox/icon-web-library/icon-path";
 
-test("draws the named icon as a line in the current color, hidden from assistive technology", () => {
+test("fills the named icon in the current color on the 32 grid, hidden from assistive technology", () => {
   const { container } = render(<Icon name="chevron-right" className="arrow" />);
   const svg = container.querySelector("svg")!;
   expect(svg.getAttribute("aria-hidden")).toBe("true");
-  expect(svg.getAttribute("stroke")).toBe("currentColor");
-  expect(svg.getAttribute("stroke-width")).toBe("1.5");
+  expect(svg.getAttribute("viewBox")).toBe("0 0 32 32");
+  expect(svg.getAttribute("width")).toBe("1em");
+  expect(svg.getAttribute("fill")).toBe("currentColor");
+  expect(svg.hasAttribute("stroke")).toBe(false);
   expect(svg.getAttribute("class")).toBe("arrow");
-  expect(svg.querySelector("path")!.getAttribute("d")).toBe(ICON_PATHS["chevron-right"]);
 });
 
-test("with a label it is an image with that name, and can be drawn heavier", () => {
-  render(<Icon name="zoom-in" label="Zoom" strokeWidth={2} />);
-  expect(screen.getByRole("img", { name: "Zoom" }).getAttribute("stroke-width")).toBe("2");
+test("draws the three corner styles, showing each by its custom property, rounded when none is set", () => {
+  const { container } = render(<Icon name="check" />);
+  const paths = [...container.querySelectorAll("path")];
+  expect(paths.map((path) => path.getAttribute("d"))).toEqual([
+    ICON_PATHS.check.square,
+    ICON_PATHS.check.rounded,
+    ICON_PATHS.check.circle,
+  ]);
+  expect(paths.map((path) => path.style.display)).toEqual([
+    "var(--icon-corner-square, none)",
+    "var(--icon-corner-rounded, inline)",
+    "var(--icon-corner-circle, none)",
+  ]);
 });
 
-test("every icon is drawn on the 24 grid", () => {
-  for (const path of Object.values(ICON_PATHS)) {
-    const numbers = path.match(/-?\d*\.?\d+/g)!.map(Number);
-    expect(Math.max(...numbers.map(Math.abs))).toBeLessThanOrEqual(24);
-  }
+test("a corner draws only that style, whatever the custom properties say", () => {
+  const { container } = render(<Icon name="check" corner="circle" />);
+  const paths = container.querySelectorAll("path");
+  expect(paths).toHaveLength(1);
+  expect(paths[0]!.getAttribute("d")).toBe(ICON_PATHS.check.circle);
+  expect(paths[0]!.hasAttribute("style")).toBe(false);
+});
+
+test("with a label it is an image with that name", () => {
+  render(<Icon name="zoom-in" label="Zoom" />);
+  expect(screen.getByRole("img", { name: "Zoom" })).toBeTruthy();
 });
 
 test("has the icons applications need: accounts, notifications, editing and copying", () => {

@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/icon-web-library",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Line icons, brand marks and country flags for every Sharadox site, as React components in the current color.",
   "private": false,
   "license": "SEE LICENSE IN LICENCA.md",
@@ -53,6 +53,7 @@
     "test:unit": "vitest run --coverage",
     "test:benchmark": "vitest bench --run --passWithNoTests",
     "documentation": "typedoc",
+    "icon-paths": "node --conditions=sharadox-source source/icon-outline/entry/index.ts && prettier --write source/icon-path/index.ts",
     "verify": "turbo run format:check lint type-check test:unit test:benchmark build",
     "prepare": "turborepo-configuration library && (husky || true)"
   },
@@ -80,6 +81,8 @@
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
+    "paper": "0.12.18",
+    "paperjs-offset": "2.2.2",
     "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

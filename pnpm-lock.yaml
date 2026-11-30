@@ -56,6 +56,12 @@ importers:
       lint-staged:
         specifier: ^17.6.2
         version: 17.6.2
+      paper:
+        specifier: 0.12.18
+        version: 0.12.18
+      paperjs-offset:
+        specifier: 2.2.2
+        version: 2.2.2
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -1207,6 +1213,13 @@ packages:
   p-locate@5.0.0:
     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
     engines: {node: '>=10'}
+
+  paper@0.12.18:
+    resolution: {integrity: sha512-ZSLIEejQTJZuYHhSSqAf4jXOnii0kPhCJGAnYAANtdS72aNwXJ9cP95tZHgq1tnNpvEwgQhggy+4OarviqTCGw==}
+    engines: {node: '>=8.0.0'}
+
+  paperjs-offset@2.2.2:
+    resolution: {integrity: sha512-GCiPvZ83eKXqNM+RAOpg1wZiCPBw5FWEOIDs6fNGEVPWSiWULsWWzPeN1IT/BaQ9FkdsOqNWtbPWaiWLHTX2yg==}
 
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
@@ -2578,6 +2591,10 @@ snapshots:
   p-locate@5.0.0:
     dependencies:
       p-limit: 3.1.0
+
+  paper@0.12.18: {}
+
+  paperjs-offset@2.2.2: {}
 
   parent-module@1.0.1:
     dependencies:

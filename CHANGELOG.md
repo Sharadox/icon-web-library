@@ -2,6 +2,14 @@
 
 What changed in each version of `@sharadox/icon-web-library`, newest first.
 
+## 0.8.0
+
+Every line icon redrawn on a 32 grid with lines 4 units thick, in three corner styles: square, rounded (radius 1, the default) and circle (radius 2).
+
+- `Icon` fills outlines in the current color (viewBox `0 0 32 32`, no stroke). It draws the three versions and shows one by the custom properties `--icon-corner-square`, `--icon-corner-rounded` and `--icon-corner-circle` (rounded when none is set); `corner` forces one. The README has the three CSS rules a design system adds.
+- `icon-centerline`: `ICON_CENTERLINES` (the drawings) and `IconDrawing`; `ICON_PATHS` is generated from them by `pnpm icon-paths`.
+- Breaking: `strokeWidth` is gone (the outlines are filled, so there is no stroke to weigh; pick the size with `font-size`). `ICON_PATHS[name]` is now `{ square, rounded, circle }`, not one path, and the paths are filled outlines on the 32 grid, not stroked lines on the 24 grid. CSS that stroked or filled an icon's path (`stroke`, `fill: none`) no longer applies the same way. The pointer and the call handset are solid.
+
 ## 0.7.0
 
 Icons for applications: bell, copy, pencil, trash, plus, minus, calendar, menu, sign-out, settings, question, key, shield, device, clock, gift, download, user, users, lock, eye, eye-off, warning and switch.
