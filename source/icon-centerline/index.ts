@@ -3,7 +3,7 @@ import type { IconDrawing } from "@sharadox/icon-web-library/icon-centerline/typ
 /**
  * Every icon as it is drawn: path data on a 32 by 32 grid along the middle of lines 4 units thick (a dot is 4 by 4),
  * kept 2 to 4 units from the edge. `ICON_PATHS` is generated from it (`pnpm icon-paths`) in three corner styles.
- * Chevrons are the arrows of every site; there are no text arrows anywhere.
+ * Chevrons and the arrow icons are the arrows of every site; there are no text arrows anywhere.
  */
 export const ICON_CENTERLINES = {
   "chevron-left": "M20.5 7l-9 9 9 9",
@@ -116,4 +116,60 @@ export const ICON_CENTERLINES = {
   warning: "M16 3.5 29 26H3Z M16 14v2 M16 21h0",
   /** Two arrows turning: switch. */
   switch: "M5 10h17 M19 5l5 5-5 5 M27 22H10 M13 17l-5 5 5 5",
+  /** A magnifying glass: search. */
+  search: "M14 23a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M20.5 20.5 26 26",
+  /** An arrow out of a tray: upload. */
+  upload: "M16 19V7 M10 11l6-6 6 6 M6 27h20",
+  /** A picture: a frame with a hill and the sun. */
+  image: "M5 6h22v20H5Z M7 21l5-5 8 8 M20.5 12.5h0",
+  /** Three dots in a row: more actions. */
+  "more-horizontal": "M8 16h0 M16 16h0 M24 16h0",
+  /** Three dots in a column: more actions. */
+  "more-vertical": "M16 8h0 M16 16h0 M16 24h0",
+  /** Arrows with a shaft: move, go that way. */
+  "arrow-up": "M16 26V10 M8 15l8-8 8 8",
+  "arrow-down": "M16 6v16 M8 17l8 8 8-8",
+  "arrow-left": "M26 16H10 M15 8l-8 8 8 8",
+  "arrow-right": "M6 16h16 M17 8l8 8-8 8",
+  /** An arrow up beside an arrow down: sort. */
+  sort: "M10 25V10 M6 11l4-4 4 4 M22 7v15 M18 21l4 4 4-4",
+  /** A house: home. */
+  home: { line: "M4 14.5 16 5l12 9.5 M8 12v15h16V12", solid: "M15 20h2v7h-2Z" },
+  /** An i in a circle: information. */
+  information: "M16 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24Z M16 16v6 M16 10h0",
+  /** A tick in a circle: done, it worked. */
+  success: "M16 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24Z M10.5 16l3.5 3.5 7-7",
+  /** A cross in a circle: it failed. */
+  error: "M16 4a12 12 0 1 1 0 24 12 12 0 0 1 0-24Z M12 12l8 8M20 12l-8 8",
+  /** A funnel: filter. */
+  filter: "M5 6h22l-7.5 9v11l-7-3.5V15Z",
+  /** Two arrows chasing each other round: refresh. */
+  refresh:
+    "M5.66 14.18A10.5 10.5 0 0 1 24.04 9.25 M18.67 9.85 25.01 10.4 25.56 4.06 M26.34 17.82A10.5 10.5 0 0 1 7.96 22.75 M13.33 22.15 6.99 21.6 6.44 27.94",
+  /** One arrow turning round: rotate. */
+  rotate: "M25.18 18.46A9.5 9.5 0 1 1 22.72 9.28 M18.47 10.7h5.66V5.04",
+  /** Two corners crossing: crop. */
+  crop: "M9 4v19h19 M4 9h19v19",
+  /** A box with an arrow leaving it: opens elsewhere. */
+  external: "M24 20v6H6V8h6 M19 5h8v8 M25.5 6.5 15 17",
+  /** Two chain links: a link. */
+  link: "M18.47 22.72L16.35 24.84A6.5 6.5 0 0 1 7.16 15.65L9.28 13.53 M13.53 9.28L15.65 7.16A6.5 6.5 0 0 1 24.84 16.35L22.72 18.47 M12.46 19.54L19.54 12.46",
+  /** Six dots: a handle to drag. */
+  grip: "M12 8h0 M20 8h0 M12 16h0 M20 16h0 M12 24h0 M20 24h0",
+  /** A triangle pointing right: play. */
+  play: "M9 6v20l16-10Z",
+  /** Two bars: pause. */
+  pause: "M11 7v18 M21 7v18",
+  /** Three bars: a bar chart. */
+  "chart-bar": "M8 26v-8 M16 26V12 M24 26V6",
+  /** A circle cut into slices: a pie chart. */
+  "chart-pie": "M16 4.5a11.5 11.5 0 1 1 0 23 11.5 11.5 0 0 1 0-23Z M16 4.5V16h11.5",
+  /** A line rising over two axes: a line chart. */
+  "chart-line": "M5 5v22h22 M11 20l5-5 4 4 7-7",
+  /** Three corner squares and some dots: a QR code. */
+  "qr-code": "M5 5h7v7H5Z M20 5h7v7h-7Z M5 20h7v7H5Z M20 20h0 M27 27h0 M20 27h0 M27 20h0",
+  /** Two angle brackets: code. */
+  code: "M12 8l-8 8 8 8 M20 8l8 8-8 8",
+  /** A price tag. */
+  tag: "M5 5h11l11.5 11.5-11 11L5 16Z M11 11h0",
 } as const satisfies Record<string, IconDrawing>;
