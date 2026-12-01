@@ -33,10 +33,10 @@ test("every icon sits in the 32 box with at least 1 unit to spare, near its midd
     }
 });
 
-test("chevron-first is a chevron to the start against a bar, and chevron-last its mirror image", () => {
+test("chevron-bar-left is a chevron to the left against a bar, and chevron-bar-right its mirror image", () => {
   for (const corner of ["square", "rounded", "circle"] as const) {
-    const first = new paper.CompoundPath(ICON_PATHS["chevron-first"][corner]);
-    const last = new paper.CompoundPath(ICON_PATHS["chevron-last"][corner]);
+    const first = new paper.CompoundPath(ICON_PATHS["chevron-bar-left"][corner]);
+    const last = new paper.CompoundPath(ICON_PATHS["chevron-bar-right"][corner]);
     expect(first.children).toHaveLength(2);
     expect(Math.abs(first.area)).toBeCloseTo(Math.abs(last.area), 1);
     expect(first.bounds.left).toBeCloseTo(32 - last.bounds.right, 1);
@@ -77,5 +77,33 @@ test("the double chevrons are two parallel chevrons, apart, each pointing its wa
     expect(up.bounds.top).toBeCloseTo(32 - down.bounds.bottom, 1);
     expect(left.bounds.left).toBeCloseTo(up.bounds.top, 1);
     expect(Math.abs(left.area)).toBeCloseTo(Math.abs(down.area), 1);
+  }
+});
+
+test("the alignment icons are three lines, lined up on the left, the middle, the right, or both sides", () => {
+  for (const corner of ["square", "rounded", "circle"] as const) {
+    const lines = (name: "align-left" | "align-center" | "align-right" | "align-justify") =>
+      [...(new paper.CompoundPath(ICON_PATHS[name][corner]).children as paper.Path[])]
+        .map((line) => line.bounds)
+        .sort((one, other) => one.top - other.top);
+    for (const name of ["align-left", "align-center", "align-right", "align-justify"] as const) {
+      const bounds = lines(name);
+      expect(bounds).toHaveLength(3);
+      for (const line of bounds) expect(line.height).toBeCloseTo(4, 1);
+    }
+    const left = lines("align-left");
+    const right = lines("align-right");
+    // Lined up on one edge, ragged on the other, and the two mirror images of each other.
+    expect(new Set(left.map((line) => line.left.toFixed(2))).size).toBe(1);
+    expect(new Set(left.map((line) => line.right.toFixed(2))).size).toBe(3);
+    expect(new Set(right.map((line) => line.right.toFixed(2))).size).toBe(1);
+    left.forEach((line, index) => expect(line.left).toBeCloseTo(32 - right[index]!.right, 1));
+    // Centered: each line has its middle on the middle, the lengths as ragged as the others'.
+    const center = lines("align-center");
+    for (const line of center) expect(line.center.x).toBeCloseTo(16, 1);
+    expect(new Set(center.map((line) => line.width.toFixed(2))).size).toBe(3);
+    // Justified: every line the full width.
+    const justify = lines("align-justify");
+    for (const line of justify) expect(line.width).toBeCloseTo(left[0]!.width, 1);
   }
 });

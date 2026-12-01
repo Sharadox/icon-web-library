@@ -1,9 +1,12 @@
 // @vitest-environment happy-dom
-import { render, screen } from "@testing-library/react";
+import { join } from "node:path";
+import { render, screen, within } from "@testing-library/react";
+import { compile } from "sass";
 import { expect, test } from "vitest";
 import { Icon } from "@sharadox/icon-web-library/icon";
 import { ICON_PART_PATHS } from "@sharadox/icon-web-library/icon-part-path";
 import { ICON_PATHS } from "@sharadox/icon-web-library/icon-path";
+import type { IconName } from "@sharadox/icon-web-library/icon/type";
 
 test("fills the named icon in the current color on the 32 grid, hidden from assistive technology", () => {
   const { container } = render(<Icon name="chevron-right" className="arrow" />);
@@ -119,8 +122,8 @@ test("an old `strokeWidth` is still accepted and ignored, so pieces passing it k
 
 test("has the icons pagination and loading need: first, last, double chevrons and a spinner", () => {
   for (const name of [
-    "chevron-first",
-    "chevron-last",
+    "chevron-bar-left",
+    "chevron-bar-right",
     "chevron-double-left",
     "chevron-double-right",
     "chevron-double-up",
@@ -161,4 +164,79 @@ test("an icon drawn in parts with a corner draws only that style's parts", () =>
     ICON_PART_PATHS.spinner.square,
   );
   expect(container.querySelectorAll("path")).toHaveLength(8);
+});
+
+test("has the text alignment icons: left, center, right and justify", () => {
+  for (const name of ["align-left", "align-center", "align-right", "align-justify"])
+    expect(ICON_PATHS).toHaveProperty(name);
+});
+
+/** The paths drawn for each direction of a relative icon, in the order of the direction groups. */
+const directionPaths = (container: HTMLElement) =>
+  [...container.querySelectorAll("svg > g")].map((group) => ({
+    direction: group.getAttribute("class"),
+    paths: [...group.querySelectorAll("path")].map((path) => path.getAttribute("d")),
+  }));
+
+test("a relative name draws its left shape for left-to-right text and its right shape for right-to-left text", () => {
+  const { container } = render(<Icon name="chevron-start" />);
+  expect(directionPaths(container)).toEqual([
+    { direction: "leftToRight", paths: Object.values(ICON_PATHS["chevron-left"]) },
+    { direction: "rightToLeft", paths: Object.values(ICON_PATHS["chevron-right"]) },
+  ]);
+  // Each direction still shows the corner style the page chose.
+  expect(
+    [...container.querySelectorAll(".leftToRight > path")].map((path) => (path as SVGElement).style.display),
+  ).toEqual([
+    "var(--icon-corner-square, none)",
+    "var(--icon-corner-rounded, inline)",
+    "var(--icon-corner-circle, none)",
+  ]);
+});
+
+test("an end name draws the right shape for left-to-right text and the left one for right-to-left text", () => {
+  const { container } = render(<Icon name="arrow-end" corner="square" />);
+  expect(directionPaths(container)).toEqual([
+    { direction: "leftToRight", paths: [ICON_PATHS["arrow-right"].square] },
+    { direction: "rightToLeft", paths: [ICON_PATHS["arrow-left"].square] },
+  ]);
+});
+
+test("every icon with a left and a right shape has a start and an end name", () => {
+  const names = Object.keys(ICON_PATHS);
+  const pairs = names
+    .filter((name) => name.endsWith("-left") && names.includes(name.replace(/-left$/, "-right")))
+    .map((name) => name.replace(/-left$/, ""));
+  expect(pairs.sort()).toEqual(["align", "arrow", "chevron", "chevron-bar", "chevron-double"]);
+  for (const base of pairs) {
+    const { container, unmount } = render(<Icon name={`${base}-start` as IconName} corner="rounded" />);
+    expect(directionPaths(container).map((group) => group.paths[0])).toEqual([
+      ICON_PATHS[`${base}-left` as keyof typeof ICON_PATHS].rounded,
+      ICON_PATHS[`${base}-right` as keyof typeof ICON_PATHS].rounded,
+    ]);
+    unmount();
+  }
+});
+
+test("an absolute name is drawn as it is, whatever the direction", () => {
+  const { container } = render(
+    <div dir="rtl">
+      <Icon name="chevron-left" />
+    </div>,
+  );
+  expect(container.querySelectorAll("g")).toHaveLength(0);
+  expect([...container.querySelectorAll("path")].map((path) => path.getAttribute("d"))).toEqual(
+    Object.values(ICON_PATHS["chevron-left"]),
+  );
+});
+
+test("a relative icon is still one image, named by its label", () => {
+  const { container } = render(<Icon name="chevron-double-end" label="Last Page" />);
+  expect(within(container).getAllByRole("img")).toHaveLength(1);
+  expect(within(container).getByRole("img", { name: "Last Page" }).querySelectorAll("svg")).toHaveLength(0);
+});
+
+test("the stylesheet hides the shape of the other direction, by the text's direction, with no weight to win over", () => {
+  const sheet = compile(join(process.cwd(), "source/icon/index.module.scss")).css.replace(/\s+/g, " ");
+  expect(sheet).toContain(":where(.leftToRight:dir(rtl)), :where(.rightToLeft:dir(ltr)) { display: none; }");
 });

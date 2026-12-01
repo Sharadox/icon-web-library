@@ -3,17 +3,18 @@ import type { IconDrawing } from "@sharadox/icon-web-library/icon-centerline/typ
 /**
  * Every icon as it is drawn: path data on a 32 by 32 grid along the middle of lines 4 units thick (a dot is 4 by 4),
  * kept 2 to 4 units from the edge. `ICON_PATHS` is generated from it (`pnpm icon-paths`) in three corner styles.
- * Chevrons and the arrow icons are the arrows of every site; there are no text arrows anywhere.
+ * Chevrons and the arrow icons are the arrows of every site; there are no text arrows anywhere. Only absolute
+ * shapes are drawn (`-left`, `-right`): `Icon` turns the relative names (`-start`, `-end`) into them by direction.
  */
 export const ICON_CENTERLINES = {
   "chevron-left": "M20.5 7l-9 9 9 9",
   "chevron-right": "M11.5 7l9 9-9 9",
   "chevron-up": "M7 20.5l9-9 9 9",
   "chevron-down": "M7 11.5l9 9 9-9",
-  /** A chevron to the start against a bar: the first page. */
-  "chevron-first": "M23.5 7l-9 9 9 9 M7.5 7v18",
-  /** A chevron to the end against a bar: the last page. */
-  "chevron-last": "M8.5 7l9 9-9 9 M24.5 7v18",
+  /** A chevron to the left against a bar: the first page in left-to-right text (`chevron-bar-start`). */
+  "chevron-bar-left": "M23.5 7l-9 9 9 9 M7.5 7v18",
+  /** A chevron to the right against a bar: the last page in left-to-right text (`chevron-bar-end`). */
+  "chevron-bar-right": "M8.5 7l9 9-9 9 M24.5 7v18",
   /** Two chevrons to the left: back a long way, or collapse to the start. */
   "chevron-double-left": "M16 7l-9 9 9 9 M25 7l-9 9 9 9",
   /** Two chevrons to the right: forward a long way, or expand to the end. */
@@ -198,6 +199,14 @@ export const ICON_CENTERLINES = {
       "M9.28 9.28 7.51 7.51",
     ],
   },
+  /** Three lines lined up on the left, ragged on the right: text aligned to the left. */
+  "align-left": "M5 8h22 M5 16h14 M5 24h18",
+  /** Three lines centered, ragged on both sides: centered text. */
+  "align-center": "M5 8h22 M9 16h14 M7 24h18",
+  /** Three lines lined up on the right, ragged on the left: text aligned to the right. */
+  "align-right": "M27 8H5 M27 16H13 M27 24H9",
+  /** Three lines of the full width, lined up on both sides: justified text. */
+  "align-justify": "M5 8h22 M5 16h22 M5 24h22",
   /** A price tag. */
   tag: "M5 5h11l11.5 11.5-11 11L5 16Z M11 11h0",
 } as const satisfies Record<string, IconDrawing>;

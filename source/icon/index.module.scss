@@ -1,0 +1,7 @@
+// A relative icon (`chevron-start`) draws its two absolute shapes, one group for each direction of text, and only the
+// one matching the text's direction shows: chosen by the browser while it lays out the page, so it is right from the
+// first paint, on the server too, with no script. Zero weight (`:where`), so any rule a page writes wins.
+:where(.leftToRight:dir(rtl)),
+:where(.rightToLeft:dir(ltr)) {
+  display: none;
+}
