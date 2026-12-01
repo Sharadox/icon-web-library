@@ -6,12 +6,12 @@ Line icons for every Sharadox site: one React component, drawn on a 32 grid with
 import { Icon } from "@sharadox/icon-web-library/icon";
 
 <button aria-label="Next photo">
-  <Icon name="chevron-right" />
+  <Icon name="chevron-end" />
 </button>;
 ```
 
-- **`icon`:** `Icon({ name, label?, corner?, className? })`. The icon is one em square and takes the text's color, so it sizes and colors with the words around it. It is decorative (hidden from assistive technology) unless it has a `label`. Types: `IconName`, `IconCorner` (`"square" | "rounded" | "circle"`), `IconProperties` (from `icon/type`).
-- **`icon-path`:** `ICON_PATHS`, every icon's filled outline in each corner style: `ICON_PATHS.check.rounded` is path data on the 32 grid. Generated; never edit it by hand.
+- **`icon`:** `Icon({ name, label?, corner?, className? })`. The icon is one em square and takes the text's color, so it sizes and colors with the words around it. It is decorative (hidden from assistive technology) unless it has a `label`. `name` is an absolute name (`chevron-left`), drawn as it is, or a relative one (`chevron-start`), drawn by the direction of the text (see [Direction](#direction)). Types: `IconName` (both), `AbsoluteIconName`, `RelativeIconName`, `IconCorner` (`"square" | "rounded" | "circle"`), `IconProperties` (from `icon/type`).
+- **`icon-path`:** `ICON_PATHS`, every absolute icon's filled outline in each corner style: `ICON_PATHS.check.rounded` is path data on the 32 grid. Generated; never edit it by hand.
 - **`icon-part-path`:** `ICON_PART_PATHS`, the parts of every icon drawn in parts, each its own outline, in order, in each corner style: `ICON_PART_PATHS.spinner.rounded` is an array of eight path data strings, the spinner's bars clockwise from twelve o'clock (index 0 at twelve, 2 at three, 4 at six, 6 at nine). Joined, they are the icon's `ICON_PATHS` outline. Generated; never edit it by hand.
 - **`icon-centerline`:** `ICON_CENTERLINES`, how every icon is drawn (the source `ICON_PATHS` is generated from), and the `IconDrawing` type (from `icon-centerline/type`).
 - **`brand-icon`:** `BrandIcon({ name, label?, className? })`, a brand's mark (social networks, Google reviews) filled in the current color, one em square. A link with only a mark needs a `label`.
@@ -21,7 +21,7 @@ import { Icon } from "@sharadox/icon-web-library/icon";
 
 The icons:
 
-- chevrons (left, right, up, down, first, last: `chevron-first` and `chevron-last` point to the start and the end against a bar, for the first and last page; `chevron-double-left`, `chevron-double-right`, `chevron-double-up` and `chevron-double-down` are two parallel chevrons, like « and », for a long way back or forward, or collapsing and expanding a panel)
+- chevrons (left, right, up, down; `chevron-bar-left` and `chevron-bar-right` point to a side against a bar, for the first and last page; `chevron-double-left`, `chevron-double-right`, `chevron-double-up` and `chevron-double-down` are two parallel chevrons, like « and », for a long way back or forward, or collapsing and expanding a panel)
 - spinner (eight bars round the middle like a clock's hours, all alike and still, drawn in parts so a component animates each bar)
 - close, check, expand, zoom-in
 - call, sms, whatsapp, email, directions
@@ -31,6 +31,7 @@ The icons:
 - search, upload, image, crop, rotate, refresh, filter, sort, more-horizontal, more-vertical, grip, home, external, link, tag, code, qr-code (application pieces: fields, uploads, tables, menus, dragging)
 - arrow-up, arrow-down, arrow-left, arrow-right (an arrow with a shaft, where a chevron would say "open" rather than "move")
 - information, success, error (with warning: the states of a notification or a message)
+- align-left, align-center, align-right, align-justify (three lines: text alignment)
 - play, pause, chart-bar, chart-pie, chart-line (media and charts)
 
 Sites use these instead of text arrows (→ ↑ ×), so every arrow on every site is the same drawing.
@@ -84,7 +85,21 @@ An icon drawn in parts (the spinner) draws each corner version as a `<g>` (carry
 }
 ```
 
-The chevrons, arrows, chevron-first/chevron-last and the double chevrons point to a physical side; an interface that follows the reading direction mirrors them itself in right-to-left pages (for example `transform: scaleX(-1)` under `:dir(rtl)`).
+## Direction
+
+The library draws only absolute shapes: `chevron-left` points left in every language. Every icon with a left and a right shape also has two relative names, `-start` and `-end`, that `Icon` turns into the absolute shape by the direction of the text around it:
+
+| Relative name                                | Left-to-right                                 | Right-to-left                                 |
+| -------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| `chevron-start`, `chevron-end`               | `chevron-left`, `chevron-right`               | `chevron-right`, `chevron-left`               |
+| `chevron-double-start`, `chevron-double-end` | `chevron-double-left`, `chevron-double-right` | `chevron-double-right`, `chevron-double-left` |
+| `chevron-bar-start`, `chevron-bar-end`       | `chevron-bar-left`, `chevron-bar-right`       | `chevron-bar-right`, `chevron-bar-left`       |
+| `arrow-start`, `arrow-end`                   | `arrow-left`, `arrow-right`                   | `arrow-right`, `arrow-left`                   |
+| `align-start`, `align-end`                   | `align-left`, `align-right`                   | `align-right`, `align-left`                   |
+
+Use a relative name for what follows the reading direction (next and previous, a breadcrumb's separator, a submenu opening to the end, aligning text to its start) and an absolute one for what doesn't (a picture that turns left, a vertical list's up and down).
+
+`Icon` draws both shapes of a relative name, each in its own `<g>`, and its CSS module hides the one of the other direction with `:where(…:dir(rtl))` and `:where(…:dir(ltr))`. The browser picks the shape while laying out the page, from the `dir` of the page or of any element around the icon, so it is right from the first paint, rendered on the server, with no script and no flash. The rules weigh nothing (`:where`), so a page's own rule wins. The icon stays one image (`aria-hidden`, or `role="img"` with its `label`). The stylesheet is a CSS module, imported by the component: bundlers such as Next.js include it, and no global CSS is needed.
 
 ## Drawing an icon
 
