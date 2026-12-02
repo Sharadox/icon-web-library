@@ -80,7 +80,7 @@ test("the double chevrons are two parallel chevrons, apart, each pointing its wa
   }
 });
 
-test("the alignment icons are three lines, lined up on the left, the middle, the right, or both sides", () => {
+test("the alignment icons are lines lined up on the left, the middle, the right, or both sides", () => {
   for (const corner of ["square", "rounded", "circle"] as const) {
     const lines = (name: "align-left" | "align-center" | "align-right" | "align-justify") =>
       [...(new paper.CompoundPath(ICON_PATHS[name][corner]).children as paper.Path[])]
@@ -88,7 +88,7 @@ test("the alignment icons are three lines, lined up on the left, the middle, the
         .sort((one, other) => one.top - other.top);
     for (const name of ["align-left", "align-center", "align-right", "align-justify"] as const) {
       const bounds = lines(name);
-      expect(bounds).toHaveLength(3);
+      expect(bounds).toHaveLength(name === "align-justify" ? 4 : 3);
       for (const line of bounds) expect(line.height).toBeCloseTo(4, 1);
     }
     const left = lines("align-left");
@@ -102,8 +102,16 @@ test("the alignment icons are three lines, lined up on the left, the middle, the
     const center = lines("align-center");
     for (const line of center) expect(line.center.x).toBeCloseTo(16, 1);
     expect(new Set(center.map((line) => line.width.toFixed(2))).size).toBe(3);
-    // Justified: every line the full width.
+    // Justified: four lines (three, like the menu, would look like it), every one the full width but the last, which
+    // is shorter and lined up on the left like the last line of a justified paragraph; evenly spaced, in the middle.
     const justify = lines("align-justify");
-    for (const line of justify) expect(line.width).toBeCloseTo(left[0]!.width, 1);
+    for (const line of justify.slice(0, -1)) expect(line.width).toBeCloseTo(left[0]!.width, 1);
+    const last = justify.at(-1)!;
+    expect(last.width).toBeLessThan(left[0]!.width - 4);
+    for (const line of justify) expect(line.left).toBeCloseTo(left[0]!.left, 1);
+    const gaps = justify.slice(1).map((line, index) => line.top - justify[index]!.bottom);
+    expect(new Set(gaps.map((gap) => gap.toFixed(2))).size).toBe(1);
+    expect(justify[0]!.top).toBeCloseTo(32 - last.bottom, 1);
+    expect(ICON_PATHS["align-justify"][corner]).not.toBe(ICON_PATHS.menu[corner]);
   }
 });

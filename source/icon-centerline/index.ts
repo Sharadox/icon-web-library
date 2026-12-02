@@ -205,8 +205,11 @@ export const ICON_CENTERLINES = {
   "align-center": "M5 8h22 M9 16h14 M7 24h18",
   /** Three lines lined up on the right, ragged on the left: text aligned to the right. */
   "align-right": "M27 8H5 M27 16H13 M27 24H9",
-  /** Three lines of the full width, lined up on both sides: justified text. */
-  "align-justify": "M5 8h22 M5 16h22 M5 24h22",
+  /**
+   * Four lines lined up on both sides, the last one shorter and on the left like the last line of a justified
+   * paragraph: justified text (three full lines would be the menu).
+   */
+  "align-justify": "M5 7h22 M5 13h22 M5 19h22 M5 25h14",
   /** A price tag. */
   tag: "M5 5h11l11.5 11.5-11 11L5 16Z M11 11h0",
 } as const satisfies Record<string, IconDrawing>;

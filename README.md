@@ -31,7 +31,7 @@ The icons:
 - search, upload, image, crop, rotate, refresh, filter, sort, more-horizontal, more-vertical, grip, home, external, link, tag, code, qr-code (application pieces: fields, uploads, tables, menus, dragging)
 - arrow-up, arrow-down, arrow-left, arrow-right (an arrow with a shaft, where a chevron would say "open" rather than "move")
 - information, success, error (with warning: the states of a notification or a message)
-- align-left, align-center, align-right, align-justify (three lines: text alignment)
+- align-left, align-center, align-right (three lines: text alignment), align-justify (four lines, the last shorter: justified text)
 - play, pause, chart-bar, chart-pie, chart-line (media and charts)
 
 Sites use these instead of text arrows (→ ↑ ×), so every arrow on every site is the same drawing.
