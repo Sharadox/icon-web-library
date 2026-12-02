@@ -8,6 +8,8 @@ Icons for application pieces, drawn on the 32 grid in the three corner styles: s
 
 Direction: `Icon` also takes relative names (`chevron-start`/`-end`, `chevron-double-start`/`-end`, `chevron-bar-start`/`-end`, `arrow-start`/`-end`, `align-start`/`-end`), one for every icon with a `-left` and a `-right` shape. It draws the absolute shape that matches the reading direction, chosen by CSS (`:dir()`), so it is right on the server with no flash. Absolute names never change. New `align-left`, `align-center`, `align-right` and `align-justify` icons. `chevron-first` and `chevron-last` are renamed `chevron-bar-left` and `chevron-bar-right`.
 
+`align-justify` draws justified text: four lines, the last one shorter, so it no longer looks like `menu`.
+
 ## 0.8.0
 
 Every line icon redrawn on a 32 grid with lines 4 units thick, in three corner styles: square, rounded (radius 1, the default) and circle (radius 2).
