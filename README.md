@@ -120,4 +120,4 @@ Then `pnpm icon-paths` writes `source/icon-path/index.ts` and `source/icon-part-
 
 ## License
 
-Licença Sharadox de Código Aberto (Sharadox Open Source License), versão 0.2.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience. The flags come from country-flag-icons (MIT) and the brand marks from Simple Icons (CC0): see the third-party notices in [LICENSE.md](LICENSE.md).
+Licença de Código Aberto Sharadox (Sharadox Open Source License), versão 0.3.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience. The flags come from country-flag-icons (MIT) and the brand marks from Simple Icons (CC0): see the third-party notices in [LICENSE.md](LICENSE.md).
