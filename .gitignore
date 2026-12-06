@@ -8,3 +8,6 @@ documentation/
 !.env.example
 turbo.json
 /coverage/
+
+# Local agent working folders (worktrees)
+.claude/
