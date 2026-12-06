@@ -1,6 +1,6 @@
 /**
  * Every country's flag as SVG, by ISO 3166-1 alpha-2 code (the 245 that have a phone calling code): its `viewBox`
- * and the markup inside it. About 3 by 2. From country-flag-icons by catamphetamine (MIT, see NOTICE.md).
+ * and the markup inside it. About 3 by 2. From country-flag-icons by catamphetamine (MIT, see LICENSE.md).
  */
 export const FLAG_SVGS = {
   AC: {

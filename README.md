@@ -17,7 +17,7 @@ import { Icon } from "@sharadox/icon-web-library/icon";
 - **`brand-icon`:** `BrandIcon({ name, label?, className? })`, a brand's mark (social networks, Google reviews) filled in the current color, one em square. A link with only a mark needs a `label`.
 - **`brand-icon-path`:** `BRAND_ICON_PATHS`: facebook, instagram, tiktok, youtube, x, threads, pinterest, linkedin, google. From Simple Icons (CC0 1.0), except LinkedIn, drawn here.
 - **`flag`:** `Flag({ country, label?, className? })`, a country's flag by ISO code (`"PT"`), 1.5 by 1 em. Decorative unless it has a `label`.
-- **`flag-svg`:** `FLAG_SVGS`, the 245 countries that have a phone calling code, and the `FlagCountry` type. From country-flag-icons (MIT, see `NOTICE.md`). It is one module of about 160 KB (47 KB compressed), so import it only where flags are shown.
+- **`flag-svg`:** `FLAG_SVGS`, the 245 countries that have a phone calling code, and the `FlagCountry` type. From country-flag-icons (MIT, see the third-party notices in `LICENSE.md`). It is one module of about 160 KB (47 KB compressed), so import it only where flags are shown.
 
 The icons:
 
@@ -120,4 +120,4 @@ Then `pnpm icon-paths` writes `source/icon-path/index.ts` and `source/icon-part-
 
 ## License
 
-Licença Sharadox de Código Aberto, versão 0.1.0. See [português](LICENCA.md) (the binding text) and the [English translation](LICENSE.md). The flags come from country-flag-icons (MIT) and the brand marks from Simple Icons (CC0): see `NOTICE.md`.
+Licença Sharadox de Código Aberto (Sharadox Open Source License), versão 0.2.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience. The flags come from country-flag-icons (MIT) and the brand marks from Simple Icons (CC0): see the third-party notices in [LICENSE.md](LICENSE.md).
