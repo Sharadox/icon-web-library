@@ -1,6 +1,6 @@
 /**
  * Every icon as filled outlines on a 32 by 32 grid, in its three corner styles (square, rounded, circle): filled in
- * the current color by `Icon`. Generated from `ICON_CENTERLINES` by `pnpm icon-paths`; never edit it by hand.
+ * the current color by `Icon`. Generated from `ICON_CENTERLINES` by `pnpm icon-path:build`; never edit it by hand.
  */
 export const ICON_PATHS = {
   "chevron-left": {

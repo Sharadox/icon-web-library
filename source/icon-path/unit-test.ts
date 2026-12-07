@@ -11,7 +11,7 @@ beforeAll(() => {
 
 // Outlining every icon takes a few seconds on a busy runner, more with each icon: a minute leaves room.
 test(
-  "the committed outlines are what the generator makes of the drawings (run pnpm icon-paths after a change)",
+  "the committed outlines are what the generator makes of the drawings (run pnpm icon-path:build after a change)",
   {
     timeout: 60_000,
   },
