@@ -10,7 +10,7 @@ beforeAll(() => {
   paper.setup(new paper.Size(32, 32));
 });
 
-test("the committed parts are what the generator makes of the drawings (run pnpm icon-paths after a change)", () => {
+test("the committed parts are what the generator makes of the drawings (run pnpm icon-path:build after a change)", () => {
   expect(ICON_PART_PATHS).toEqual(outlineIconsParts(ICON_CENTERLINES));
 });
 

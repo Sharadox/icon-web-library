@@ -112,7 +112,7 @@ An icon is drawn in `source/icon-centerline` as SVG path data along the middle o
 - `{ line, cut }`: a `cut` line is drawn over the rest with 2 units of space either side (the slash of eye-off);
 - a line ending on another line ends 2 units short of it (its square end reaches the rest), and corners sharper than 60 degrees are cut flat in the square and rounded styles.
 
-Then `pnpm icon-paths` writes `source/icon-path/index.ts` and `source/icon-part-path/index.ts`. The generator (`source/icon-outline`, a development tool left out of the package) outlines each drawing with Paper.js and paperjs-offset: square strokes 2 each side, mitered with square ends; rounded strokes 1 each side, mitered, then grows the whole by 1 with round corners (rounding every outer corner by 1); circle strokes 2 each side with round joins and ends. A test fails while the committed outlines and the drawings disagree, and another while an icon leaves the box or its middle.
+Then `pnpm icon-path:build` writes `source/icon-path/index.ts` and `source/icon-part-path/index.ts`. The generator (`source/icon-outline`, a development tool left out of the package) outlines each drawing with Paper.js and paperjs-offset: square strokes 2 each side, mitered with square ends; rounded strokes 1 each side, mitered, then grows the whole by 1 with round corners (rounding every outer corner by 1); circle strokes 2 each side with round joins and ends. A test fails while the committed outlines and the drawings disagree, and another while an icon leaves the box or its middle.
 
 ## Develop
 

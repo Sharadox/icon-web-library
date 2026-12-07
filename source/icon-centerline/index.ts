@@ -2,7 +2,7 @@ import type { IconDrawing } from "@sharadox/icon-web-library/icon-centerline/typ
 
 /**
  * Every icon as it is drawn: path data on a 32 by 32 grid along the middle of lines 4 units thick (a dot is 4 by 4),
- * kept 2 to 4 units from the edge. `ICON_PATHS` is generated from it (`pnpm icon-paths`) in three corner styles.
+ * kept 2 to 4 units from the edge. `ICON_PATHS` is generated from it (`pnpm icon-path:build`) in three corner styles.
  * Chevrons and the arrow icons are the arrows of every site; there are no text arrows anywhere. Only absolute
  * shapes are drawn (`-left`, `-right`): `Icon` turns the relative names (`-start`, `-end`) into them by direction.
  */

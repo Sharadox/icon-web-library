@@ -2,7 +2,7 @@
  * The parts of every icon drawn in parts, each its own filled outline on the 32 by 32 grid, in order, in the three
  * corner styles: `ICON_PART_PATHS.spinner.rounded[0]` is the spinner's bar at twelve o'clock (the eight go
  * clockwise). Joined, they are the icon's `ICON_PATHS` outline. `Icon` draws each part as its own path, so a
- * component can animate each. Generated from `ICON_CENTERLINES` by `pnpm icon-paths`; never edit it by hand.
+ * component can animate each. Generated from `ICON_CENTERLINES` by `pnpm icon-path:build`; never edit it by hand.
  */
 export const ICON_PART_PATHS = {
   spinner: {
