@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/icon-web-library`, newest first.
 
+## 0.9.1
+
+The slash icon, with the weight of type (Geist SemiBold's, on the brands' name baseline), for "Sharadox / Design"; drawings take `glyph` shapes, filled exactly as drawn in every corner style.
+
 ## 0.9.0
 
 Icons for application pieces, drawn on the 32 grid in the three corner styles: search, upload, image, more-horizontal, more-vertical, arrow-up, arrow-down, arrow-left, arrow-right, sort, home, information, success, error, filter, refresh, rotate, crop, external, link, grip, play, pause, chart-bar, chart-pie, chart-line, qr-code, code and tag.

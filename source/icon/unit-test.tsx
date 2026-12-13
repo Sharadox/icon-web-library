@@ -76,6 +76,13 @@ test("has the icons the interface's pickers need: fewer and more", () => {
   for (const name of ["minus", "plus", "calendar", "menu"]) expect(ICON_PATHS).toHaveProperty(name);
 });
 
+test("has a slash with the weight of type, to set a product's name after a logotype", () => {
+  // Geist SemiBold's slash at the size the brands draw their names on the 32 grid (baseline 24), centered.
+  expect(ICON_PATHS.slash.rounded).toBe(ICON_PATHS.slash.square);
+  expect(ICON_PATHS.slash.circle).toBe(ICON_PATHS.slash.square);
+  expect(ICON_PATHS.slash.square).toBe("M11.36,26.42h2.77l6.51,-18.92h-2.77z");
+});
+
 test("has the icons a password field needs: an eye to show it, a crossed eye to hide it", () => {
   for (const name of ["eye", "eye-off"]) expect(ICON_PATHS).toHaveProperty(name);
 });

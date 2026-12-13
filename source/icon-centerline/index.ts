@@ -24,6 +24,12 @@ export const ICON_CENTERLINES = {
   /** Two chevrons down: to the bottom, or expand downwards. */
   "chevron-double-down": "M7 7l9 9 9-9 M7 16l9 9 9-9",
   close: "M8 8l16 16M24 8 8 24",
+  /**
+   * A slash with the weight of type: Geist SemiBold's, at the size the brands draw their names on this grid (its
+   * x-height 11.748, the baseline at 24), centered. It sets a product's name after a logotype, "Sharadox / Design",
+   * on the name's baseline when both are drawn one em high.
+   */
+  slash: { glyph: "M11.358 26.42H14.13L20.642 7.5H17.87Z" },
   /** A tick: done, included. */
   check: "M6 16.5l6.5 6.5L26 9.5",
   /** Full screen: two corners pulling outwards. */
