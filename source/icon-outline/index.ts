@@ -86,16 +86,25 @@ function outlineParts(line: string, solid: string, corner: IconCorner) {
   return corner === "rounded" ? PaperOffset.offset(joined, 1, { join: "round", insert: false }) : joined;
 }
 
+/** Glyphs as drawn: closed shapes filled exactly, in every corner style. */
+function glyphShape(glyph: string) {
+  const shape = new paper.CompoundPath({ pathData: glyph, insert: false });
+  for (const child of shape.children as paper.Path[]) child.closed = true;
+  return shape;
+}
+
 /** One drawing (not in parts) outlined in one corner style, as a shape. */
 function outlinePart(drawing: IconPartDrawing, corner: IconCorner) {
-  const { line = "", solid = "", cut = "" } = typeof drawing === "string" ? { line: drawing } : drawing;
+  const { line = "", solid = "", cut = "", glyph = "" } = typeof drawing === "string" ? { line: drawing } : drawing;
+  const glyphs = glyph ? glyphShape(glyph) : undefined;
+  if (!line && !solid) return glyphs!;
   let shape: paper.PathItem = outlineParts(line, solid, corner);
   if (cut) {
     for (const path of subpaths(cut))
       shape = shape.subtract(strokeLine(path, HALF + CUT_SPACE, corner === "circle"), { insert: false });
     shape = shape.unite(outlineParts(cut, "", corner), { insert: false });
   }
-  return shape;
+  return glyphs ? shape.unite(glyphs, { insert: false }) : shape;
 }
 
 /** The parts of a drawing, in order: its `parts`, or the drawing itself as the only one. */

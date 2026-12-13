@@ -116,3 +116,19 @@ test("outlines the parts of every icon drawn in parts, in the three corner style
   expect(Object.keys(parts.dots!)).toEqual(["square", "rounded", "circle"]);
   expect(parts.dots!.rounded).toEqual(outlineIconParts({ parts: ["M8 16h0", "M24 16h0"] }, "rounded"));
 });
+
+test("a glyph is filled exactly as drawn, the same in every corner style: a mark with the weight of type", () => {
+  const glyph = { glyph: "M11.358 26.42H14.13L20.642 7.5H17.87Z" };
+  const square = measure(outlineIcon(glyph, "square"));
+  expect(square.bounds).toEqual([11.36, 7.5, 20.64, 26.42]);
+  // A parallelogram: its width across times its height.
+  expect(square.area).toBeCloseTo(2.772 * 18.92, 1);
+  expect(measure(outlineIcon(glyph, "rounded"))).toEqual(square);
+  expect(measure(outlineIcon(glyph, "circle"))).toEqual(square);
+});
+
+test("a glyph joins the lines and solid shapes around it without growing with them", () => {
+  const { area, bounds } = measure(outlineIcon({ line: "M4 4h0", glyph: "M12 12h8v8h-8Z" }, "rounded"));
+  expect(bounds).toEqual([2, 2, 20, 20]);
+  expect(area).toBeCloseTo(64 + 16 - 4 * cornerLoss(1), 1);
+});

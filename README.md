@@ -24,6 +24,7 @@ The icons:
 - chevrons (left, right, up, down; `chevron-bar-left` and `chevron-bar-right` point to a side against a bar, for the first and last page; `chevron-double-left`, `chevron-double-right`, `chevron-double-up` and `chevron-double-down` are two parallel chevrons, like « and », for a long way back or forward, or collapsing and expanding a panel)
 - spinner (eight bars round the middle like a clock's hours, all alike and still, drawn in parts so a component animates each bar)
 - close, check, expand, zoom-in
+- slash (with the weight of type rather than the 4-unit line: Geist SemiBold's slash at the size the brands draw their names, on their baseline, to set a product's name after a logotype, "Sharadox / Design")
 - call, sms, whatsapp, email, directions
 - sun, cookie
 - document-check, euro, package, truck, wrench, bolt, pointer (work and activity: approved, paid, ordered, delivered, installed, automatic; the pointer and the call handset are solid)
@@ -110,6 +111,7 @@ An icon is drawn in `source/icon-centerline` as SVG path data along the middle o
 - `{ line, solid }`: `solid` is closed path data filled in, its edge 2 units outside the path, like a line's (the pointer, the call handset, the pupil of the eyes);
 - `{ parts: [drawing, …] }`: an ordered list of drawings, each outlined on its own (`ICON_PART_PATHS`) and joined into the icon (`ICON_PATHS`), so a component can address each part (the spinner's bars);
 - `{ line, cut }`: a `cut` line is drawn over the rest with 2 units of space either side (the slash of eye-off);
+- `{ glyph }`: closed path data filled exactly as drawn, the same in every corner style, for a mark that sits with type and takes its weight rather than the 4-unit line (the slash), joined to any lines and solid shapes without growing with them;
 - a line ending on another line ends 2 units short of it (its square end reaches the rest), and corners sharper than 60 degrees are cut flat in the square and rounded styles.
 
 Then `pnpm icon-path:build` writes `source/icon-path/index.ts` and `source/icon-part-path/index.ts`. The generator (`source/icon-outline`, a development tool left out of the package) outlines each drawing with Paper.js and paperjs-offset: square strokes 2 each side, mitered with square ends; rounded strokes 1 each side, mitered, then grows the whole by 1 with round corners (rounding every outer corner by 1); circle strokes 2 each side with round joins and ends. A test fails while the committed outlines and the drawings disagree, and another while an icon leaves the box or its middle.
