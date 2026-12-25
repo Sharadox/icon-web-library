@@ -1,1 +1,11 @@
-{ "extends": ["./tsconfig.json", "@sharadox/type-script-configuration-web-library/library-build.json"] }
+{
+  "extends": ["./tsconfig.json", "@sharadox/type-script-configuration-web-library/library-build.json"],
+  "exclude": [
+    "${configDir}/source/**/*unit-test.ts",
+    "${configDir}/source/**/*unit-test.tsx",
+    "${configDir}/source/**/*benchmark-test.ts",
+    "${configDir}/source/**/*end-to-end-test.ts",
+    "${configDir}/source/**/test-fixture/**",
+    "${configDir}/source/icon-outline/**"
+  ]
+}

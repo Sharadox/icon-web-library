@@ -2,6 +2,31 @@
 
 What changed in each version of `@sharadox/icon-web-library`, newest first.
 
+## 0.9.1
+
+The slash icon, with the weight of type (Geist SemiBold's, on the brands' name baseline), for "Sharadox / Design"; drawings take `glyph` shapes, filled exactly as drawn in every corner style.
+
+## 0.9.0
+
+Icons for application pieces, drawn on the 32 grid in the three corner styles: search, upload, image, more-horizontal, more-vertical, arrow-up, arrow-down, arrow-left, arrow-right, sort, home, information, success, error, filter, refresh, rotate, crop, external, link, grip, play, pause, chart-bar, chart-pie, chart-line, qr-code, code and tag.
+
+Direction: `Icon` also takes relative names (`chevron-start`/`-end`, `chevron-double-start`/`-end`, `chevron-bar-start`/`-end`, `arrow-start`/`-end`, `align-start`/`-end`), one for every icon with a `-left` and a `-right` shape. It draws the absolute shape that matches the reading direction, chosen by CSS (`:dir()`), so it is right on the server with no flash. Absolute names never change. New `align-left`, `align-center`, `align-right` and `align-justify` icons. `chevron-first` and `chevron-last` are renamed `chevron-bar-left` and `chevron-bar-right`.
+
+`align-justify` draws justified text: four lines, the last one shorter, so it no longer looks like `menu`.
+
+## 0.8.0
+
+Every line icon redrawn on a 32 grid with lines 4 units thick, in three corner styles: square, rounded (radius 1, the default) and circle (radius 2).
+
+- `Icon` fills outlines in the current color (viewBox `0 0 32 32`, no stroke). It draws the three versions and shows one by the custom properties `--icon-corner-square`, `--icon-corner-rounded` and `--icon-corner-circle` (rounded when none is set); `corner` forces one. The README has the three CSS rules a design system adds.
+- `icon-centerline`: `ICON_CENTERLINES` (the drawings) and `IconDrawing`; `ICON_PATHS` is generated from them by `pnpm icon-paths`.
+- `strokeWidth` is deprecated and ignored (the outlines are filled, so there is no stroke to weigh; pick the size with
+  `font-size`): pieces still passing it keep working. Breaking: `ICON_PATHS[name]` is now `{ square, rounded, circle }`, not one path, and the paths are filled outlines on the 32 grid, not stroked lines on the 24 grid. CSS that stroked or filled an icon's path (`stroke`, `fill: none`) no longer applies the same way. The pointer and the call handset are solid.
+
+## 0.7.0
+
+Icons for applications: bell, copy, pencil, trash, plus, minus, calendar, menu, sign-out, settings, question, key, shield, device, clock, gift, download, user, users, lock, eye, eye-off, warning and switch.
+
 ## 0.6.2
 
 Workflows from git-hub-action-library v0.2.2: npm Trusted Publishing only
