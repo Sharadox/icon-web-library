@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/icon-web-library`, newest first.
 
+## 0.10.0
+
+Two new icons for encryption badges: lock-open (a padlock with its shackle lifted off) and shield-lock (a shield with a padlock in it).
+
 ## 0.9.1
 
 The slash icon, with the weight of type (Geist SemiBold's, on the brands' name baseline), for "Sharadox / Design"; drawings take `glyph` shapes, filled exactly as drawn in every corner style.

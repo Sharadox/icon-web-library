@@ -115,3 +115,27 @@ test("the alignment icons are lines lined up on the left, the middle, the right,
     expect(ICON_PATHS["align-justify"][corner]).not.toBe(ICON_PATHS.menu[corner]);
   }
 });
+
+test("lock-open is the lock's body with its shackle lifted off on the right, and shield-lock a lock inside the shield", () => {
+  const bounds = (outline: string) => new paper.CompoundPath(outline).bounds;
+  for (const corner of ["square", "rounded", "circle"] as const) {
+    const lock = new paper.CompoundPath(ICON_PATHS.lock[corner]);
+    const open = new paper.CompoundPath(ICON_PATHS["lock-open"][corner]);
+    // The same body: as wide, and as low.
+    expect(bounds(ICON_PATHS["lock-open"][corner]).width).toBeCloseTo(lock.bounds.width, 1);
+    expect(open.bounds.bottom).toBeCloseTo(lock.bounds.bottom, 1);
+    // Lifted: the shackle reaches higher than the closed lock's, and its right leg doesn't reach the body (just
+    // above the body on the right, inside the shackle's width, is empty).
+    expect(open.bounds.top).toBeLessThan(lock.bounds.top);
+    expect(lock.contains(new paper.Point(21.5, 11.5))).toBe(true);
+    expect(open.contains(new paper.Point(21.5, 11.5))).toBe(false);
+    // A shield with a lock: the shield's outline, and a filled lock in its middle that touches it nowhere.
+    const shieldLock = new paper.CompoundPath(ICON_PATHS["shield-lock"][corner]);
+    const shield = new paper.CompoundPath(ICON_PATHS.shield[corner]);
+    expect(shieldLock.bounds.width).toBeCloseTo(shield.bounds.width, 1);
+    expect(shieldLock.bounds.height).toBeCloseTo(shield.bounds.height, 1);
+    expect(shieldLock.contains(new paper.Point(16, 18))).toBe(true);
+    expect(shield.contains(new paper.Point(16, 18))).toBe(false);
+    expect(shieldLock.children.length).toBeGreaterThan(shield.children.length);
+  }
+});

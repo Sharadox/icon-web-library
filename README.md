@@ -29,6 +29,7 @@ The icons:
 - sun, cookie
 - document-check, euro, package, truck, wrench, bolt, pointer (work and activity: approved, paid, ordered, delivered, installed, automatic; the pointer and the call handset are solid)
 - bell, copy, pencil, trash, plus, minus, calendar, menu, sign-out, settings, question, key, shield, device, clock, gift, download, user, users, lock, eye, eye-off, warning, switch (applications: accounts, notifications, editing)
+- lock-open (a padlock with its shackle lifted off on the right: not encrypted), shield-lock (a shield with a solid padlock in it: end-to-end encrypted) (encryption badges)
 - search, upload, image, crop, rotate, refresh, filter, sort, more-horizontal, more-vertical, grip, home, external, link, tag, code, qr-code (application pieces: fields, uploads, tables, menus, dragging)
 - arrow-up, arrow-down, arrow-left, arrow-right (an arrow with a shaft, where a chevron would say "open" rather than "move")
 - information, success, error (with warning: the states of a notification or a message)
