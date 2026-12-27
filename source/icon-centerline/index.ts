@@ -131,6 +131,14 @@ export const ICON_CENTERLINES = {
   },
   /** A padlock: privacy, locked. */
   lock: "M6 14h20v13H6Z M10.5 14v-3.5a5.5 5.5 0 0 1 11 0V14 M16 20.5h0",
+  /** A padlock with its shackle lifted off on the right: unlocked, not encrypted. */
+  "lock-open": "M6 14h20v13H6Z M10.5 14v-4.5a5.5 5.5 0 0 1 10.8-1.5 M16 20.5h0",
+  /** A shield with a padlock in it: protected end to end. */
+  "shield-lock": {
+    line: "M16 4.5l9.5 3.5v7.5c0 5.6-4 9.6-9.5 12-5.5-2.4-9.5-6.4-9.5-12V8Z",
+    solid: "M14 16h4v3h-4Z",
+    glyph: "M13 14.5V14a3 3 0 0 1 6 0v.5h-1.5V14a1.5 1.5 0 0 0-3 0v.5Z",
+  },
   /** A triangle with an exclamation mark: a warning. */
   warning: "M16 3.5 29 26H3Z M16 14v2 M16 21h0",
   /** Two arrows turning: switch. */
