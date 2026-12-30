@@ -72,6 +72,11 @@ test("has the icons applications need: accounts, notifications, editing and copy
     expect(ICON_PATHS).toHaveProperty(name);
 });
 
+test("has the icons style pickers need: the system, black and white, and each corner style", () => {
+  for (const name of ["monitor", "moon", "sun", "corner-square", "corner-rounded", "corner-circle"])
+    expect(ICON_PATHS).toHaveProperty(name);
+});
+
 test("has the icons encryption badges need: a lock, an open lock and a shield with a lock", () => {
   for (const name of ["lock", "lock-open", "shield-lock"]) expect(ICON_PATHS).toHaveProperty(name);
 });
