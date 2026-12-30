@@ -55,6 +55,16 @@ export const ICON_CENTERLINES = {
   directions: "M16 27s-8-6.5-8-14a8 8 0 0 1 16 0c0 7.5-8 14-8 14Z M16 13h0",
   /** A sun with eight rays. */
   sun: "M16 21a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z M16 4v1M16 27v1M4 16h1M27 16h1M7.51 7.51l.71.71M23.78 23.78l.71.71M7.51 24.49l.71-.71M23.78 8.22l.71-.71",
+  /** A crescent moon: the dark style, night. */
+  moon: "M14.09 5.17A11 11 0 1 0 26.83 17.91A10 10 0 0 1 14.09 5.17Z",
+  /** A screen on a stand: a computer, the system's own setting. */
+  monitor: "M4 6h24v15H4Z M16 21v4 M10 27h12",
+  /** A sharp corner: the square corner style. */
+  "corner-square": "M8 25V8h17",
+  /** A softly rounded corner: the rounded corner style. */
+  "corner-rounded": "M8 25V15a7 7 0 0 1 7-7h10",
+  /** A quarter circle: the circle corner style, corners rounded all the way. */
+  "corner-circle": "M8 25A17 17 0 0 1 25 8",
   /** A cookie with a bite and three crumbs (the cookie panel). */
   cookie: "M17.91 5.17A11 11 0 1 0 26.83 14.09A7 7 0 0 1 17.91 5.17Z M12.5 13.5h0 M14 20.5h0 M20.5 18.5h0",
   /** A page with a tick: approved, signed. */

@@ -26,7 +26,7 @@ The icons:
 - close, check, expand, zoom-in
 - slash (with the weight of type rather than the 4-unit line: Geist SemiBold's slash at the size the brands draw their names, on their baseline, to set a product's name after a logotype, "Sharadox / Design")
 - call, sms, whatsapp, email, directions
-- sun, cookie
+- sun, moon, monitor (styles: White, Black, the system), corner-square, corner-rounded, corner-circle (a corner drawn in each corner style), cookie
 - document-check, euro, package, truck, wrench, bolt, pointer (work and activity: approved, paid, ordered, delivered, installed, automatic; the pointer and the call handset are solid)
 - bell, copy, pencil, trash, plus, minus, calendar, menu, sign-out, settings, question, key, shield, device, clock, gift, download, user, users, lock, eye, eye-off, warning, switch (applications: accounts, notifications, editing)
 - lock-open (a padlock with its shackle lifted off on the right: not encrypted), shield-lock (a shield with a solid padlock in it: end-to-end encrypted) (encryption badges)

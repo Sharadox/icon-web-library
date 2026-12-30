@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/icon-web-library`, newest first.
 
+## 0.11.0
+
+New icons for style pickers: moon, monitor, and corner-square, corner-rounded and corner-circle.
+
 ## 0.10.0
 
 Two new icons for encryption badges: lock-open (a padlock with its shackle lifted off) and shield-lock (a shield with a padlock in it).
