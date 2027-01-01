@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/icon-web-library`, newest first.
 
+## 0.12.0
+
+A new icon, email-open: an opened envelope, its flap folded up, for marking a message read.
+
 ## 0.11.0
 
 New icons for style pickers: moon, monitor, and corner-square, corner-rounded and corner-circle.

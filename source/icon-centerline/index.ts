@@ -51,6 +51,8 @@ export const ICON_CENTERLINES = {
   },
   /** An envelope. */
   email: "M4 7h24v18H4Z M5 8l11 9 11-9",
+  /** An opened envelope, its flap folded up into a peak: read. */
+  "email-open": "M4 13l12-9 12 9v12H4Z M5 14l11 8 11-8",
   /** A map pin: where to go. */
   directions: "M16 27s-8-6.5-8-14a8 8 0 0 1 16 0c0 7.5-8 14-8 14Z M16 13h0",
   /** A sun with eight rays. */
