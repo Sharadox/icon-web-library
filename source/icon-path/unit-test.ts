@@ -139,3 +139,17 @@ test("lock-open is the lock's body with its shackle lifted off on the right, and
     expect(shieldLock.children.length).toBeGreaterThan(shield.children.length);
   }
 });
+
+test("email-open is the envelope opened: as wide as email, its flap folded up over its body into a peak", () => {
+  for (const corner of ["square", "rounded", "circle"] as const) {
+    const closed = new paper.CompoundPath(ICON_PATHS.email[corner]);
+    const open = new paper.CompoundPath(ICON_PATHS["email-open"][corner]);
+    expect(open.bounds.width).toBeCloseTo(closed.bounds.width, 1);
+    expect(open.bounds.bottom).toBeCloseTo(closed.bounds.bottom, 1);
+    // The flap stands up: higher than the closed envelope's top, peaking in the middle.
+    expect(open.bounds.top).toBeLessThan(closed.bounds.top - 2);
+    expect(open.contains(new paper.Point(16, open.bounds.top + 1))).toBe(true);
+    expect(open.contains(new paper.Point(6, open.bounds.top + 1))).toBe(false);
+    expect(ICON_PATHS["email-open"][corner]).not.toBe(ICON_PATHS.email[corner]);
+  }
+});
