@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/icon-web-library`, newest first.
 
+## 0.12.1
+
+Documentation from one source: documentation.json, llms.txt and the README are written from the JSDoc and the guide (source/guide/index.md, the README's prose) by library-build-web-library's documentation-generate; lint fails when they are out of date. documentation.json ships in the package; the homepage is the library's section of sharadox.com/documentation.
+
 ## 0.12.0
 
 A new icon, email-open: an opened envelope, its flap folded up, for marking a message read.
