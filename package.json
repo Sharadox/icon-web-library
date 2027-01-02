@@ -1,12 +1,13 @@
 {
   "name": "@sharadox/icon-web-library",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "description": "Line icons, brand marks and country flags for every Sharadox site, as React components in the current color.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "Sharadox <contact@sharadox.com>",
   "type": "module",
   "exports": {
+    "./documentation.json": "./documentation.json",
     "./*/type": {
       "sharadox-source": "./source/*/type.ts",
       "types": "./distribution/*/type.d.ts"
@@ -25,7 +26,8 @@
     "LICENSE.md",
     "source/license",
     "llms.txt",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "documentation.json"
   ],
   "sideEffects": false,
   "engines": {
@@ -45,13 +47,13 @@
   },
   "scripts": {
     "build": "library-build",
-    "lint": "eslint --max-warnings=0 .",
+    "lint": "eslint --max-warnings=0 . && documentation-generate --check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "type-check": "tsc --noEmit",
     "test:unit": "vitest run --coverage",
     "test:benchmark": "vitest bench --run --passWithNoTests",
-    "documentation:build": "typedoc",
+    "documentation:build": "documentation-generate",
     "icon-path:build": "node --conditions=sharadox-source source/icon-outline/entry/index.ts && prettier --write source/icon-path/index.ts source/icon-part-path/index.ts",
     "verify": "turbo run format:check lint type-check test:unit test:benchmark build",
     "prepare": "turborepo-configuration library && (husky || true)"
@@ -65,7 +67,7 @@
   },
   "devDependencies": {
     "@sharadox/es-lint-configuration-web-library": "^0.1.4",
-    "@sharadox/library-build-web-library": "^0.3.1",
+    "@sharadox/library-build-web-library": "0.4.1-development.70",
     "@sharadox/prettier-configuration-web-library": "^0.1.3",
     "@sharadox/turborepo-configuration-web-library": "^0.1.5",
     "@sharadox/type-script-configuration-web-library": "^0.2.4",
@@ -95,5 +97,5 @@
     "type": "git",
     "url": "git+https://github.com/Sharadox/icon-web-library.git"
   },
-  "homepage": "https://github.com/Sharadox/icon-web-library#readme"
+  "homepage": "https://sharadox.com/en/documentation/icon-web-library"
 }
